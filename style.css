@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kamado Tanjiro - Trang Chủ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <img src="logo_fire_water.png" alt="Lửa và Nước">
+    </div>
+    <button class="menu-btn">☰</button>
+    <button id="toggle-bg">Đổi nền</button>
+    <nav class="menu">
+      <ul>
+        <li><a href="#tieu-su">Tiểu sử</a></li>
+        <li><a href="#ki-nang">Kĩ năng</a></li>
+        <li><a href="#thanh-tuu">Thành tựu</a></li>
+        <li><a href="#chien-dau">Chiến đấu</a></li>
+        <li><a href="#bai-hoc">Bài học ý nghĩa</a></li>
+        <li><a href="#danh-gia">Đánh giá sao</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1 class="tanjiro-name">Kamado Tanjiro</h1>
+      <h2 class="subtitle">Thợ săn quỷ</h2>
+      <div class="effects">
+        <div class="fire-effect"></div>
+        <div class="water-effect"></div>
+      </div>
+    </section>
+
+    <section id="danh-gia" class="rating-section">
+      <h3>Đánh giá</h3>
+      <div class="stars">★★★★★</div>
+    </section>
+  </main>
+
+  <audio id="bg-music" autoplay loop>
+    <source src="tanjiro_theme.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-toggle" id="music-btn">🔊 Nhạc</button>
+
+  <script>
+    const toggleBtn = document.getElementById('toggle-bg');
+    const body = document.body;
+    const menuBtn = document.querySelector('.menu-btn');
+    const menu = document.querySelector('.menu');
+    const music = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-btn');
+    let isRed = true;
+    let musicPlaying = true;
+
+    toggleBtn.addEventListener('click', () => {
+      if (isRed) {
+        body.style.backgroundImage = "url('nen1.gif')";
+        body.style.backgroundColor = '#002f4b';
+      } else {
+        body.style.backgroundImage = "url('nen.gif')";
+        body.style.backgroundColor = '#4b0000';
+      }
+      isRed = !isRed;
+    });
+
+    menuBtn.addEventListener('click', () => {
+      menu.classList.toggle('active');
+    });
+
+    musicBtn.addEventListener('click', () => {
+      if (musicPlaying) {
+        music.pause();
+        musicBtn.textContent = '🔈 Bật nhạc';
+      } else {
+        music.play();
+        musicBtn.textContent = '🔊 Tắt nhạc';
+      }
+      musicPlaying = !musicPlaying;
+    });
+  </script>
+</body>
+</html>
